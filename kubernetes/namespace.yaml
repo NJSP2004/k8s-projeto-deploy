@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-projeto
+  labels:
+    app.kubernetes.io/name: k8s-projeto
+    app.kubernetes.io/part-of: ci-cd-project

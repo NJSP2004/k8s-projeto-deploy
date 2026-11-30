@@ -1,18 +1,12 @@
 <?php
-$servername = "";
-$username = "root";
-$password = "Senha123";
-$database = "meubanco";
 
-// Criar conexão
-
+$servername = getenv('DB_HOST') ?: 'mysql';
+$username   = getenv('DB_USER') ?: 'app_user';
+$password   = getenv('DB_PASSWORD') ?: '';
+$database   = getenv('DB_NAME') ?: 'meubanco';
 
 $link = new mysqli($servername, $username, $password, $database);
 
-/* check connection */
-if (mysqli_connect_errno()) {
-    printf("Connect failed: %s\n", mysqli_connect_error());
-    exit();
-}
+$link->set_charset("utf8mb4");
 
 ?>
